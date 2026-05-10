@@ -1,0 +1,24 @@
+{
+  "name": "wanlok-twilio-terraform2",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "devDependencies": {
+    "@twilio-labs/serverless-runtime-types": "^4.0.1",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "plan:a": "terraform plan -var-file='terraform_a.tfvars' -state='terraform_a.tfstate'",
+    "plan:b": "terraform plan -var-file='terraform_b.tfvars' -state='terraform_b.tfstate'",
+    "plan:c": "terraform plan -var-file='terraform_c.tfvars' -state='terraform_c.tfstate'",
+    "plan": "npm run plan:a && npm run plan:b && npm run plan:c",
+    "deploy:a": "tsc && terraform apply -var-file='terraform_a.tfvars' -state='terraform_a.tfstate' -auto-approve",
+    "deploy:b": "tsc && terraform apply -var-file='terraform_b.tfvars' -state='terraform_b.tfstate' -auto-approve",
+    "deploy:c": "tsc && terraform apply -var-file='terraform_c.tfvars' -state='terraform_c.tfstate' -auto-approve",
+    "deploy": "npm run deploy:a && npm run deploy:b && npm run deploy:c",
+    "destroy:a": "terraform destroy -var-file='terraform_a.tfvars' -state='terraform_a.tfstate' -auto-approve",
+    "destroy:b": "terraform destroy -var-file='terraform_b.tfvars' -state='terraform_b.tfstate' -auto-approve",
+    "destroy:c": "terraform destroy -var-file='terraform_c.tfvars' -state='terraform_c.tfstate' -auto-approve",
+    "destroy": "npm run destroy:a && npm run destroy:b && npm run destroy:c"
+  }
+}
